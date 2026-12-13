@@ -1,0 +1,40 @@
+:root {
+  --color-primary: #00082d;
+  --color-primary-hover: #0d1c4d;
+  --color-primary-active: #00105c;
+
+  --color-secondary: transparent;
+  --color-secondary-hover: #15275a;
+
+  --color-text: #f2f4ff;
+  --color-icon: #b4b4b4;
+  --color-border: #b4b4b4;
+
+  --color-disabled: #273963;
+  --color-disabled-text: #b4b4b4;
+
+  --color-danger: #e11d48;
+  --color-danger-hover: #be123c;
+
+  --color-focus-ring: #b4b4b4;
+  --radius-base: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-primary);
+  color: var(--color-text);
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}

@@ -1,0 +1,38 @@
+name: Ankara Saatlik Hava Durumu Botu
+
+on:
+  schedule:
+    # Her saat başı (UTC+3 ile tam saatlerde çalışır)
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-ankara-weather:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Depoyu çek
+        uses: actions/checkout@v4
+
+      - name: Node.js kurulumu
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Ankara anlık ve saatlik veriyi MGM'den çek
+        run: node scripts/fetch-ankara.mjs
+
+      - name: Veri değiştiyse commit ve push yap
+        run: |
+          git config user.name "antikor-hava-bot"
+          git config user.email "bot@users.noreply.github.com"
+          if git diff --quiet -- data/ankara-weather.json; then
+            echo "Hava durumu verisinde değişiklik yok, commit atlanıyor."
+          else
+            git add data/ankara-weather.json
+            git commit -m "chore(bot): ankara saatlik hava durumu güncellendi"
+            git push
+          fi
