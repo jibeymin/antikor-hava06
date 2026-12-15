@@ -1,20 +1,21 @@
-name: Ankara Saatlik Hava Durumu Botu
+name: Günlük Hava Durumu Botu (Ankara & Adıyaman)
 
 on:
   schedule:
-    # Her saat başı (UTC+3 ile tam saatlerde çalışır)
-    - cron: "0 * * * *"
+    # Her gün 14:02 (Europe/Istanbul, UTC+3) = 11:02 UTC
+    - cron: "2 11 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  fetch-ankara-weather:
+  fetch-weather:
     runs-on: ubuntu-latest
 
     steps:
       - name: Depoyu çek
+        id: checkout
         uses: actions/checkout@v4
 
       - name: Node.js kurulumu
@@ -22,17 +23,19 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Ankara anlık ve saatlik veriyi MGM'den çek
-        run: node scripts/fetch-ankara.mjs
+      - name: Ankara ve Adıyaman verilerini MGM'den çek
+        id: fetch
+        run: node scripts/fetch-weather.mjs
 
       - name: Veri değiştiyse commit ve push yap
+        if: always() && steps.checkout.outcome == 'success' && steps.fetch.outcome != 'cancelled'
         run: |
           git config user.name "antikor-hava-bot"
           git config user.email "bot@users.noreply.github.com"
-          if git diff --quiet -- data/ankara-weather.json; then
+          if git diff --quiet -- data/ && [ -z "$(git ls-files --others --exclude-standard -- data/)" ]; then
             echo "Hava durumu verisinde değişiklik yok, commit atlanıyor."
           else
-            git add data/ankara-weather.json
-            git commit -m "chore(bot): ankara saatlik hava durumu güncellendi"
+            git add data/ankara-weather.json data/adiyaman-weather.json
+            git commit -m "chore(bot): günlük hava durumu güncellendi (ankara & adiyaman)"
             git push
           fi

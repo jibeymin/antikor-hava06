@@ -1,8 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
-  getAnkaraWeatherWithFallback,
+  getCityWeatherWithFallback,
   MgmApiError,
-  readAnkaraSnapshot,
+  readCitySnapshot,
+  resolveCityConfig,
+  SUPPORTED_CITIES,
 } from "@/lib/mgm/service";
 
 export const dynamic = "force-dynamic";
@@ -27,15 +29,21 @@ export async function OPTIONS() {
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
+  const cityParam = searchParams.get("city") ?? undefined;
   const district = searchParams.get("district") ?? undefined;
   const mode = searchParams.get("mode");
 
+  let cityLabel = "Ankara";
+
   try {
+    const config = resolveCityConfig(cityParam);
+    cityLabel = config.city;
+
     if (mode === "snapshot") {
-      const snapshot = await readAnkaraSnapshot();
+      const snapshot = await readCitySnapshot(config.slug);
       if (!snapshot) {
         return NextResponse.json(
-          { error: "Henüz kayıtlı snapshot bulunamadı." },
+          { error: `${cityLabel} için henüz kayıtlı snapshot bulunamadı.` },
           { status: 404, headers: CORS_HEADERS },
         );
       }
@@ -46,7 +54,7 @@ export async function GET(request: NextRequest) {
       });
     }
 
-    const weather = await getAnkaraWeatherWithFallback(district);
+    const weather = await getCityWeatherWithFallback(config.slug, district);
 
     return NextResponse.json(weather, {
       status: 200,
@@ -56,7 +64,9 @@ export async function GET(request: NextRequest) {
     const message =
       error instanceof Error ? error.message : "Bilinmeyen sunucu hatası";
 
-    const isNotFound = message.includes("ilçesi bulunamadı");
+    const isUnsupportedCity = message.includes("Desteklenmeyen il");
+    const isNotFound =
+      isUnsupportedCity || message.includes("ilçesi bulunamadı");
     const status = isNotFound
       ? 404
       : error instanceof MgmApiError
@@ -65,8 +75,11 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json(
       {
-        error: "Ankara hava durumu verisi alınamadı.",
+        error: isUnsupportedCity
+          ? "Desteklenmeyen il seçildi."
+          : `${cityLabel} hava durumu verisi alınamadı.`,
         detail: message,
+        ...(isUnsupportedCity ? { supportedCities: SUPPORTED_CITIES } : {}),
       },
       { status, headers: CORS_HEADERS },
     );

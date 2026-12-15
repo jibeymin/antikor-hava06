@@ -40,7 +40,7 @@ const HADISE_MAP = {
   DLU: { label: "Dolu", iconKey: "hail" },
 };
 
-// Monthly approximate sunrise/sunset hours (Europe/Istanbul, UTC+3) for Ankara
+// Monthly approximate sunrise/sunset hours (Europe/Istanbul, UTC+3)
 const ANKARA_SUN_HOURS = [
   [8.0, 17.8], // Jan
   [7.5, 18.4], // Feb
@@ -55,6 +55,42 @@ const ANKARA_SUN_HOURS = [
   [7.5, 17.5], // Nov
   [8.0, 17.4], // Dec
 ];
+
+const ADIYAMAN_SUN_HOURS = [
+  [7.5, 17.5], // Jan
+  [7.0, 18.1], // Feb
+  [6.4, 18.7], // Mar
+  [5.7, 19.1], // Apr
+  [5.1, 19.6], // May
+  [4.9, 19.9], // Jun
+  [5.1, 19.8], // Jul
+  [5.6, 19.3], // Aug
+  [6.1, 18.5], // Sep
+  [6.6, 17.7], // Oct
+  [7.1, 17.2], // Nov
+  [7.5, 17.1], // Dec
+];
+
+export const CITY_CONFIGS = {
+  ankara: {
+    slug: "ankara",
+    city: "Ankara",
+    mgmQuery: "Ankara",
+    snapshotFile: "ankara-weather.json",
+    sunHours: ANKARA_SUN_HOURS,
+  },
+  adiyaman: {
+    slug: "adiyaman",
+    city: "Adıyaman",
+    mgmQuery: "Adıyaman",
+    snapshotFile: "adiyaman-weather.json",
+    sunHours: ADIYAMAN_SUN_HOURS,
+  },
+};
+
+export const SUPPORTED_CITIES = Object.values(CITY_CONFIGS).map(
+  (config) => config.city,
+);
 
 export class MgmApiError extends Error {
   constructor(message, status, endpoint) {
@@ -107,7 +143,7 @@ export function resolveHadise(rawCode) {
   };
 }
 
-export function isAnkaraDaytime(isoDate) {
+export function isCityDaytime(isoDate, cityQuery = "ankara") {
   const date = isoDate ? new Date(isoDate) : new Date();
   if (Number.isNaN(date.getTime())) {
     return true;
@@ -126,15 +162,23 @@ export function isAnkaraDaytime(isoDate) {
   const minute = Number(parts.find((p) => p.type === "minute")?.value ?? "0");
   const decimalHour = hour + minute / 60;
 
+  const config = resolveCityConfig(cityQuery);
   const [sunrise, sunset] =
-    ANKARA_SUN_HOURS[Math.max(0, Math.min(11, month - 1))];
+    config.sunHours[Math.max(0, Math.min(11, month - 1))];
   return decimalHour >= sunrise && decimalHour < sunset;
+}
+
+export function isAnkaraDaytime(isoDate) {
+  return isCityDaytime(isoDate, "ankara");
 }
 
 export function normalizeTurkishSlug(value) {
   return String(value ?? "")
     .trim()
     .toLocaleLowerCase("tr-TR")
+    .replaceAll("â", "a")
+    .replaceAll("î", "i")
+    .replaceAll("û", "u")
     .replaceAll("ç", "c")
     .replaceAll("ğ", "g")
     .replaceAll("ı", "i")
@@ -142,6 +186,19 @@ export function normalizeTurkishSlug(value) {
     .replaceAll("ş", "s")
     .replaceAll("ü", "u")
     .replace(/\s+/g, "-");
+}
+
+export function resolveCityConfig(cityQuery) {
+  if (!cityQuery || String(cityQuery).trim().length === 0) {
+    return CITY_CONFIGS.ankara;
+  }
+
+  const slug = normalizeTurkishSlug(cityQuery);
+  const config = CITY_CONFIGS[slug];
+  if (!config) {
+    throw new Error(`Desteklenmeyen il: ${cityQuery}`);
+  }
+  return config;
 }
 
 async function mgmFetch(path) {
@@ -169,9 +226,9 @@ async function mgmFetch(path) {
   return data;
 }
 
-function selectAnkaraMerkez(merkezler, districtQuery) {
+function selectCityMerkez(merkezler, cityName, districtQuery) {
   if (!Array.isArray(merkezler) || merkezler.length === 0) {
-    throw new Error("MGM Ankara merkez listesi boş döndü.");
+    throw new Error(`MGM ${cityName} merkez listesi boş döndü.`);
   }
 
   const defaultMerkez =
@@ -185,7 +242,7 @@ function selectAnkaraMerkez(merkezler, districtQuery) {
     if (exactMatch) {
       return { merkez: exactMatch, defaultMerkez };
     }
-    throw new Error(`Ankara ilçesi bulunamadı: ${districtQuery}`);
+    throw new Error(`${cityName} ilçesi bulunamadı: ${districtQuery}`);
   }
 
   return { merkez: defaultMerkez, defaultMerkez };
@@ -221,10 +278,14 @@ async function fetchSaatlikTahmin(hourlyStationNo) {
   return Array.isArray(rows) && rows.length > 0 ? rows[0] : null;
 }
 
-export async function getAnkaraWeather(districtQuery) {
-  const merkezler = await mgmFetch("/merkezler/ililcesi?il=Ankara");
-  const { merkez, defaultMerkez } = selectAnkaraMerkez(
+export async function getCityWeather(cityQuery = "ankara", districtQuery) {
+  const config = resolveCityConfig(cityQuery);
+  const merkezler = await mgmFetch(
+    `/merkezler/ililcesi?il=${encodeURIComponent(config.mgmQuery)}`,
+  );
+  const { merkez, defaultMerkez } = selectCityMerkez(
     merkezler,
+    config.city,
     districtQuery,
   );
   const hourlyStationNo =
@@ -255,7 +316,7 @@ export async function getAnkaraWeather(districtQuery) {
     hadiseLabel: currentHadise.label,
     iconKey: currentHadise.iconKey,
     mgmIconUrl: currentHadise.mgmIconUrl,
-    isDay: isAnkaraDaytime(observedAt),
+    isDay: isCityDaytime(observedAt, config.slug),
   };
 
   const hourly = (saatlik?.tahmin ?? []).map((item) => {
@@ -271,7 +332,7 @@ export async function getAnkaraWeather(districtQuery) {
       hadiseLabel: hadise.label,
       iconKey: hadise.iconKey,
       mgmIconUrl: hadise.mgmIconUrl,
-      isDay: isAnkaraDaytime(item.tarih),
+      isDay: isCityDaytime(item.tarih, config.slug),
     };
   });
 
@@ -283,7 +344,7 @@ export async function getAnkaraWeather(districtQuery) {
   }
 
   return {
-    city: "Ankara",
+    city: config.city,
     district: merkez.ilce,
     merkezId: merkez.merkezId || null,
     stationNo: merkez.sondurumIstNo || null,
@@ -294,4 +355,12 @@ export async function getAnkaraWeather(districtQuery) {
     hourly,
     districts: merkezler.map((m) => m.ilce),
   };
+}
+
+export async function getAnkaraWeather(districtQuery) {
+  return getCityWeather("ankara", districtQuery);
+}
+
+export async function getAdiyamanWeather(districtQuery) {
+  return getCityWeather("adiyaman", districtQuery);
 }

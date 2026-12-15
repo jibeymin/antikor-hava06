@@ -1,20 +1,23 @@
-# Antikor Hava — Ankara Hava Durumu Botu & Backend
+# Antikor Hava — Ankara & Adıyaman Hava Durumu Botu & Backend
 
-MGM (`servis.mgm.gov.tr/web`) üzerinden Ankara anlık ve saatlik hava durumu verilerini çeken, saatlik GitHub Actions botu ve Vercel API servisi.
+MGM (`servis.mgm.gov.tr/web`) üzerinden Ankara ve Adıyaman anlık/saatlik hava durumu verilerini çeken, saatlik GitHub Actions botu ve Vercel API servisi.
 
 ## Mimari Özeti
 
-- **Vercel Backend API:** `GET /api/weather` (opsiyonel `?district=Cankaya` ve `?mode=snapshot`)
+- **Vercel Backend API:** `GET /api/weather`
+  - Varsayılan (geriye dönük uyumlu): `GET /api/weather` -> **Ankara** (opsiyonel `?district=Cankaya` ve `?mode=snapshot`)
+  - Adıyaman: `GET /api/weather?city=adiyaman` (opsiyonel `?district=Kahta` ve `?mode=snapshot`)
   - 1 saat Vercel CDN cache (`s-maxage=3600, stale-while-revalidate=600`)
   - Harici web/mobil uygulamalar için CORS açık (`Access-Control-Allow-Origin: *`)
-  - MGM erişilemezse otomatik olarak GitHub botunun kaydettiği `data/ankara-weather.json` yedeğine düşer.
-- **GitHub Saatlik Bot:** `.github/workflows/hourly-weather-bot.yml`
-  - Her saat başı (`0 * * * *`) `node scripts/fetch-ankara.mjs` çalıştırır.
-  - Veri değiştiğinde `data/ankara-weather.json` dosyasını otomatik commitler.
+  - MGM erişilemezse otomatik olarak GitHub botunun kaydettiği `data/ankara-weather.json` veya `data/adiyaman-weather.json` yedeğine düşer.
+- **GitHub Günlük Bot:** `.github/workflows/hourly-weather-bot.yml`
+  - Her gün Türkiye saatiyle 14:02'de (`2 11 * * *` UTC) `node scripts/fetch-weather.mjs` çalıştırır.
+  - Veri değiştiğinde `data/ankara-weather.json` ve `data/adiyaman-weather.json` dosyalarını otomatik commitler.
 - **Beyza (UI / Tasarım) İçin Hazır Dosyalar:**
   - `src/styles/tokens.ts` ve `src/app/globals.css`: Verilen tüm renk ve `radius` token'ları.
-  - `src/types/weather.ts`: `AnkaraWeatherResponse`, `CurrentWeather`, `HourlyForecastItem`, `HadiseIconKey` tipleri.
+  - `src/types/weather.ts`: `SupportedCity`, `WeatherResponse`, `AnkaraWeatherResponse`, `AdiyamanWeatherResponse`, `CurrentWeather`, `HourlyForecastItem`, `HadiseIconKey` tipleri.
   - `src/app/page.tsx`: Beyza kendi tasarım bileşenlerini buraya bağlayabilir.
+  - `BEYZA_UI_PLAN.md`: Beyza için Ankara + Adıyaman UI planı.
 
 ## API Yanıt Örneği (`GET /api/weather`)
 
@@ -83,8 +86,10 @@ Beyza kendi UI ikonlarını `iconKey` üzerinden eşleştirebilir veya istenirse
 
 ```bash
 npm install
-npm run dev        # Lokal geliştirme (http://localhost:3000/api/weather)
-npm run bot:fetch  # Saatlik botu manuel çalıştırıp data/ankara-weather.json üretir
-npm run typecheck  # TypeScript kontrolü
-npm run build      # Production build
+npm run dev                 # Lokal geliştirme (http://localhost:3000/api/weather)
+npm run bot:fetch           # Ankara botunu manuel çalıştırıp data/ankara-weather.json üretir
+npm run bot:fetch:adiyaman  # Adıyaman botunu manuel çalıştırıp data/adiyaman-weather.json üretir
+npm run bot:fetch:all       # Ankara ve Adıyaman botlarını birlikte çalıştırır
+npm run typecheck           # TypeScript kontrolü
+npm run build               # Production build
 ```

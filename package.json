@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "bot:fetch": "node scripts/fetch-ankara.mjs"
+    "bot:fetch": "node scripts/fetch-ankara.mjs",
+    "bot:fetch:adiyaman": "node scripts/fetch-adiyaman.mjs",
+    "bot:fetch:all": "node scripts/fetch-weather.mjs"
   },
   "dependencies": {
     "@vercel/config": "^0.16.0",

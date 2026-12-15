@@ -11,6 +11,10 @@ export type HadiseIconKey =
   | "hail"
   | "unknown";
 
+export type SupportedCity = "Ankara" | "Adıyaman";
+
+export type SupportedCitySlug = "ankara" | "adiyaman";
+
 export interface CurrentWeather {
   observedAt: string | null;
   temperature: number | null;
@@ -41,8 +45,8 @@ export interface HourlyForecastItem {
   isDay: boolean;
 }
 
-export interface AnkaraWeatherResponse {
-  city: "Ankara";
+export interface CityWeatherResponse<TCity extends string = SupportedCity> {
+  city: TCity;
   district: string;
   merkezId: number | null;
   stationNo: number | null;
@@ -53,3 +57,9 @@ export interface AnkaraWeatherResponse {
   hourly: HourlyForecastItem[];
   districts?: string[];
 }
+
+export type WeatherResponse = CityWeatherResponse<SupportedCity>;
+
+export type AnkaraWeatherResponse = CityWeatherResponse<"Ankara">;
+
+export type AdiyamanWeatherResponse = CityWeatherResponse<"Adıyaman">;
