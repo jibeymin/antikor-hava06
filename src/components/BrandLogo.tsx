@@ -10,7 +10,9 @@ export default function BrandLogo() {
     <div className="brand-logo">
       <div className="brand-logo-image">
         {imageError ? (
-          <span className="brand-logo-fallback">A</span>
+          <span className="brand-logo-fallback" aria-hidden="true">
+            A
+          </span>
         ) : (
           <Image
             src="/branding/antikor-logo.png"
@@ -28,7 +30,7 @@ export default function BrandLogo() {
           ANTIKOR <span>HAVA</span>
         </span>
 
-        <span className="brand-description">Ankara Hava Durumu</span>
+        <span className="brand-description">Ankara &amp; Adıyaman</span>
       </div>
     </div>
   );

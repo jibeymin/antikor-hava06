@@ -2142,3 +2142,906 @@ input:focus-visible {
   object-fit: contain;
   flex-shrink: 0;
 }
+/* =========================================================
+   20. CITY SWITCHER
+   ========================================================= */
+
+.city-switcher {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  width: 100%;
+  max-width: 340px;
+  min-width: 0;
+}
+
+.city-switcher-label {
+  color: var(--text-secondary);
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* CITY OPTIONS */
+
+.city-switcher-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+
+  width: 100%;
+  min-width: 0;
+  padding: 4px;
+
+  background: var(--bg-card);
+
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-base);
+}
+
+/* CITY BUTTON */
+
+.city-switcher-button {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-width: 0;
+  min-height: 42px;
+  padding: 8px 10px;
+
+  background: var(--color-secondary);
+  color: var(--text-secondary);
+
+  border: 1px solid transparent;
+  border-radius: var(--radius-base);
+
+  font-size: 13px;
+  font-weight: 650;
+
+  transition:
+    background-color var(--transition-base),
+    color var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.city-switcher-button:hover {
+  background: var(--color-secondary-hover);
+  color: var(--text-primary);
+}
+
+.city-switcher-button:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 3px;
+}
+
+/* ACTIVE CITY */
+
+.city-switcher-button.city-switcher-active {
+  background: var(--color-primary-active);
+  color: var(--text-primary);
+
+  border-color: var(--accent-primary);
+}
+
+.city-switcher-button.city-switcher-active:hover {
+  background: var(--color-primary-hover);
+}
+
+/* CITY PLATE */
+
+.city-switcher-plate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  min-width: 26px;
+  height: 24px;
+  padding-inline: 5px;
+
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+
+  font-size: 10px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.city-switcher-active .city-switcher-plate {
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+
+  border-color: transparent;
+}
+
+/* CITY NAME */
+
+.city-switcher-name {
+  min-width: 0;
+  white-space: nowrap;
+}
+
+/* SELECTED ICON */
+
+.city-switcher-check {
+  color: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+/* CAPTION */
+
+.city-switcher-caption {
+  color: var(--text-muted);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   CITY SWITCHER RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 768px) {
+  .city-switcher {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .city-switcher-button {
+    min-height: 40px;
+    padding: 8px;
+    gap: 6px;
+
+    font-size: 12px;
+  }
+
+  .city-switcher-plate {
+    min-width: 24px;
+    height: 22px;
+
+    font-size: 10px;
+  }
+
+  .city-switcher-check {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .city-switcher-button {
+    gap: 5px;
+    padding-inline: 6px;
+  }
+
+  .city-switcher-check {
+    display: none;
+  }
+}
+/* =========================================================
+   21. MULTI-CITY DISTRICT SELECTOR
+   ========================================================= */
+
+.district-selector {
+  min-width: 0;
+}
+
+.district-select {
+  min-width: 0;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.district-select:hover:not(:disabled) {
+  background: var(--bg-elevated);
+  border-color: var(--accent-primary);
+}
+
+.district-select:disabled {
+  background: var(--bg-card);
+  color: var(--color-disabled-text);
+  border-color: var(--border-color);
+
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.district-selector-caption {
+  min-height: 16px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.district-select-wrapper:has(.district-select:disabled)
+  .district-select-location,
+.district-select-wrapper:has(.district-select:disabled)
+  .district-select-chevron {
+  color: var(--text-muted);
+}
+
+/* RESPONSIVE DISTRICT SELECTOR */
+
+@media (max-width: 768px) {
+  .district-selector {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .district-select {
+    height: 48px;
+    padding-inline: 40px;
+
+    font-size: 13px;
+  }
+
+  .district-select-location {
+    left: 12px;
+  }
+
+  .district-select-chevron {
+    right: 12px;
+  }
+
+  .district-selector-caption {
+    font-size: 10px;
+  }
+}
+/* =========================================================
+   22. MULTI-CITY WEATHER DASHBOARD
+   ========================================================= */
+
+.weather-dashboard-toolbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 24px;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 20px;
+  margin-bottom: 24px;
+
+  background: var(--bg-surface);
+
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-base);
+}
+
+/* TOOLBAR FILTERS */
+
+.weather-toolbar-filters {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 340px)
+    minmax(0, 300px);
+
+  align-items: start;
+  gap: 20px;
+
+  flex: 1;
+  min-width: 0;
+}
+
+.weather-toolbar-filters .city-switcher,
+.weather-toolbar-filters .district-selector {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* REFRESH BUTTON ALIGNMENT */
+
+.weather-dashboard-toolbar .weather-refresh-button {
+  flex-shrink: 0;
+
+  min-height: 52px;
+  margin-top: 22px;
+
+  white-space: nowrap;
+}
+
+/* DASHBOARD CONTENT */
+
+.weather-dashboard-content,
+.weather-results {
+  width: 100%;
+  min-width: 0;
+}
+
+.weather-dashboard-content {
+  min-height: 280px;
+}
+
+/* CAPTION ALIGNMENT */
+
+.city-switcher-caption,
+.district-selector-caption {
+  min-height: 17px;
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* FALLBACK NOTICE */
+
+.weather-snapshot-notice strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+/* FOOTER */
+
+.weather-dashboard-footer {
+  line-height: 1.7;
+}
+
+/* =========================================================
+   TABLET RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1024px) {
+  .weather-dashboard-toolbar {
+    gap: 16px;
+  }
+
+  .weather-toolbar-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 16px;
+  }
+
+  .weather-dashboard-toolbar .weather-refresh-button {
+    padding-inline: 16px;
+  }
+}
+
+/* =========================================================
+   MOBILE RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 768px) {
+  .weather-dashboard-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .weather-toolbar-filters {
+    width: 100%;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 14px;
+  }
+
+  .weather-dashboard-toolbar .weather-refresh-button {
+    width: 100%;
+
+    min-height: 44px;
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .weather-toolbar-filters {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .weather-dashboard-toolbar {
+    padding: 14px;
+    gap: 14px;
+
+    margin-bottom: 20px;
+  }
+
+  .weather-toolbar-filters {
+    gap: 14px;
+  }
+
+  .city-switcher-caption,
+  .district-selector-caption {
+    font-size: 10px;
+  }
+
+  .weather-dashboard-content {
+    min-height: 240px;
+  }
+}
+/* =========================================================
+   23. MULTI-CITY DASHBOARD HEADING
+   ========================================================= */
+
+.dashboard-heading {
+  margin-bottom: 28px;
+}
+
+.dashboard-heading p {
+  max-width: 760px;
+}
+
+/* COVERAGE INFORMATION */
+
+.dashboard-coverage {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.dashboard-coverage-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  min-height: 34px;
+  padding: 5px 10px;
+
+  background: var(--bg-surface);
+  color: var(--text-primary);
+
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-base);
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dashboard-coverage-plate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 24px;
+  height: 22px;
+  padding-inline: 4px;
+
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+
+  border-radius: 5px;
+
+  font-size: 10px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+/* DIVIDER */
+
+.dashboard-coverage-divider {
+  width: 1px;
+  height: 22px;
+
+  margin-inline: 4px;
+
+  background: var(--border-color);
+}
+
+/* DATA PROVIDER */
+
+.dashboard-coverage-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--text-secondary);
+
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.dashboard-coverage-dot {
+  width: 7px;
+  height: 7px;
+
+  flex-shrink: 0;
+
+  background: var(--accent-primary);
+  border-radius: 50%;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .dashboard-heading {
+    margin-bottom: 24px;
+  }
+
+  .dashboard-coverage {
+    margin-top: 14px;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-heading {
+    margin-bottom: 20px;
+  }
+
+  .dashboard-heading p {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .dashboard-coverage-item {
+    min-height: 30px;
+    font-size: 11px;
+  }
+
+  .dashboard-coverage-divider {
+    display: none;
+  }
+
+  .dashboard-coverage-source {
+    flex-basis: 100%;
+    margin-top: 4px;
+
+    font-size: 10px;
+  }
+}
+/* =========================================================
+   24. FINAL RESPONSIVE & UI POLISH
+   ========================================================= */
+
+/* LAYOUT SAFETY */
+
+.app-shell,
+.dashboard-main,
+.weather-dashboard,
+.weather-dashboard-content,
+.weather-results {
+  min-width: 0;
+}
+
+.weather-toolbar-filters > * {
+  min-width: 0;
+}
+
+/* TOOLBAR ALIGNMENT */
+
+.city-switcher-options {
+  min-height: 52px;
+}
+
+.city-switcher-button {
+  min-height: 42px;
+}
+
+.city-switcher-label,
+.district-selector-label {
+  min-height: 15px;
+  line-height: 15px;
+}
+
+/* CURRENT WEATHER */
+
+.current-weather-location {
+  min-width: 0;
+}
+
+.current-weather-location > div:last-child {
+  min-width: 0;
+}
+
+.current-weather-location h2 {
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+
+.weather-condition {
+  overflow-wrap: anywhere;
+}
+
+.current-weather-visual {
+  pointer-events: none;
+}
+
+/* WEATHER METRICS */
+
+.metric-content {
+  width: 100%;
+}
+
+.weather-metric-card {
+  height: 100%;
+}
+
+.metric-value {
+  font-variant-numeric: tabular-nums;
+}
+
+/* HOURLY FORECAST */
+
+.hourly-forecast-section {
+  max-width: 100%;
+}
+
+.hourly-forecast-slider {
+  max-width: 100%;
+}
+
+.hourly-temperature,
+.hourly-time {
+  font-variant-numeric: tabular-nums;
+}
+
+/* DISABLED BUTTON STATES */
+
+.weather-refresh-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.weather-refresh-button:disabled:hover {
+  background: var(--bg-card);
+  border-color: var(--border-color);
+}
+
+/* TOUCH DEVICES */
+
+@media (hover: none) {
+  .weather-metric-card:hover {
+    transform: none;
+    background: var(--bg-card);
+    border-color: var(--border-color);
+  }
+}
+
+/* =========================================================
+   DESKTOP — 1280px+
+   ========================================================= */
+
+@media (min-width: 1280px) {
+  .dashboard-main {
+    padding-top: 40px;
+    padding-bottom: 56px;
+  }
+
+  .current-weather-card {
+    padding: 36px;
+  }
+}
+
+/* =========================================================
+   TABLET — 768px
+   ========================================================= */
+
+@media (max-width: 768px) {
+  .dashboard-main {
+    padding-top: 24px;
+    padding-bottom: 32px;
+  }
+
+  .dashboard-heading h1 {
+    font-size: 28px;
+  }
+
+  .weather-metrics-section {
+    margin-top: 24px;
+  }
+
+  .weather-dashboard-footer {
+    gap: 6px;
+    margin-top: 24px;
+    padding-top: 20px;
+  }
+}
+
+/* =========================================================
+   MOBILE — 480px
+   ========================================================= */
+
+@media (max-width: 480px) {
+  .dashboard-main {
+    padding-top: 20px;
+    padding-bottom: 28px;
+  }
+
+  .dashboard-heading h1 {
+    font-size: 26px;
+    letter-spacing: -0.6px;
+  }
+
+  .dashboard-eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+
+  /* CITY SELECTOR */
+
+  .city-switcher-options {
+    min-height: 48px;
+  }
+
+  .city-switcher-button {
+    min-height: 38px;
+  }
+
+  /* CURRENT WEATHER */
+
+  .current-weather-header {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .weather-observation {
+    margin-left: auto;
+  }
+
+  .weather-temperature {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .current-weather-content {
+    padding-block: 24px;
+  }
+
+  .current-weather-footer {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* WEATHER METRICS */
+
+  .weather-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .weather-metric-card {
+    padding: 14px;
+  }
+
+  .metric-label {
+    font-size: 11px;
+  }
+
+  .metric-value {
+    font-size: clamp(16px, 4.6vw, 20px);
+  }
+
+  /* SECTION HEADINGS */
+
+  .weather-section-heading {
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .weather-section-heading h2 {
+    font-size: 17px;
+  }
+
+  .weather-section-heading p {
+    font-size: 11px;
+  }
+
+  /* DATA STATUS */
+
+  .weather-source-badge {
+    padding: 7px 10px;
+    font-size: 10px;
+  }
+
+  .weather-snapshot-notice {
+    padding: 12px 14px;
+    font-size: 11px;
+  }
+
+  /* FOOTER */
+
+  .weather-dashboard-footer {
+    font-size: 10px;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE — 360px
+   ========================================================= */
+
+@media (max-width: 360px) {
+  .container {
+    padding-inline: 10px;
+  }
+
+  .brand-name {
+    font-size: 12px;
+  }
+
+  .brand-description {
+    font-size: 9px;
+  }
+
+  .brand-logo {
+    gap: 6px;
+  }
+
+  .brand-logo-image {
+    width: 32px;
+    height: 32px;
+  }
+
+  .brand-logo-image img,
+  .brand-logo-fallback {
+    width: 30px;
+    height: 30px;
+  }
+
+  .theme-toggle-button {
+    width: 28px;
+    height: 28px;
+  }
+
+  .weather-dashboard-toolbar {
+    padding: 12px;
+  }
+
+  .city-switcher-button {
+    font-size: 11px;
+  }
+
+  .current-weather-card {
+    padding: 14px;
+  }
+
+  .weather-temperature {
+    font-size: 42px;
+  }
+
+  .weather-temperature-unit {
+    font-size: 18px;
+  }
+
+  .weather-metric-card {
+    padding: 12px;
+  }
+
+  .metric-value {
+    font-size: 16px;
+  }
+
+  .hourly-forecast-card {
+    flex-basis: 110px;
+    min-width: 110px;
+  }
+
+  .skeleton-hourly-card {
+    flex-basis: 110px;
+  }
+}
+
+/* =========================================================
+   ACCESSIBILITY — REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .weather-metric-card,
+  .city-switcher-button,
+  .hourly-forecast-card,
+  .weather-refresh-button {
+    transition: none;
+  }
+}

@@ -13,10 +13,43 @@ const jakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Antikor Hava — Ankara",
+  title: {
+    default: "Antikor Hava | Ankara & Adıyaman Hava Durumu",
+    template: "%s | Antikor Hava",
+  },
+
   description:
-    "Ankara'nın anlık ve saatlik hava durumu, ilçe bazlı meteoroloji verileri ve tahminleri.",
+    "Ankara ve Adıyaman için ilçe bazlı anlık hava durumu, saatlik meteoroloji tahminleri, sıcaklık, nem, rüzgar, basınç ve yağış verileri.",
+
   applicationName: "Antikor Hava",
+
+  keywords: [
+    "Antikor Hava",
+    "Ankara hava durumu",
+    "Adıyaman hava durumu",
+    "Ankara ilçeleri hava durumu",
+    "Adıyaman ilçeleri hava durumu",
+    "MGM",
+    "Meteoroloji",
+    "Saatlik hava durumu",
+    "Anlık hava durumu",
+  ],
+
+  openGraph: {
+    title: "Antikor Hava | Ankara & Adıyaman",
+    description:
+      "Ankara ve Adıyaman için anlık meteoroloji verileri ve saatlik hava durumu tahminleri.",
+    siteName: "Antikor Hava",
+    locale: "tr_TR",
+    type: "website",
+  },
+
+  twitter: {
+    card: "summary",
+    title: "Antikor Hava | Ankara & Adıyaman",
+    description:
+      "İlçe bazlı anlık hava durumu ve saatlik meteoroloji tahminleri.",
+  },
 };
 
 const themeScript = `

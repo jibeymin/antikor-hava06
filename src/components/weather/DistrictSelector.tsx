@@ -1,17 +1,23 @@
 "use client";
 
+import type { SupportedCity } from "../../types/weather";
+
 interface DistrictSelectorProps {
+  city?: SupportedCity;
   districts: string[];
   selectedDistrict: string;
   onChange: (district: string) => void;
   disabled?: boolean;
+  loading?: boolean;
 }
 
 export default function DistrictSelector({
+  city = "Ankara",
   districts,
   selectedDistrict,
   onChange,
   disabled = false,
+  loading = false,
 }: DistrictSelectorProps) {
   const options = Array.from(
     new Set([...districts, selectedDistrict].filter(Boolean)),
@@ -24,6 +30,8 @@ export default function DistrictSelector({
 
   const airportOptions = options.filter(isAirport);
 
+  const isDisabled = disabled || loading || options.length < 2;
+
   return (
     <div className="district-selector">
       <label htmlFor="weather-district" className="district-selector-label">
@@ -31,6 +39,8 @@ export default function DistrictSelector({
       </label>
 
       <div className="district-select-wrapper">
+        {/* LOCATION ICON */}
+
         <svg
           className="district-select-location"
           width="20"
@@ -47,21 +57,31 @@ export default function DistrictSelector({
           <circle cx="12" cy="10" r="2.5" />
         </svg>
 
+        {/* DISTRICT SELECT */}
+
         <select
           id="weather-district"
           className="district-select"
           value={selectedDistrict}
           onChange={(event) => onChange(event.target.value)}
-          disabled={disabled || options.length < 2}
+          disabled={isDisabled}
+          aria-describedby="weather-district-caption"
+          aria-busy={loading}
         >
           {!selectedDistrict && (
             <option value="" disabled>
-              Merkez seçin
+              {loading
+                ? "Yükleniyor..."
+                : options.length === 0
+                  ? "Ölçüm merkezi bulunamadı"
+                  : "Merkez seçin"}
             </option>
           )}
 
+          {/* DISTRICTS */}
+
           {districtOptions.length > 0 && (
-            <optgroup label="Ankara İlçeleri">
+            <optgroup label={`${city} İlçeleri`}>
               {districtOptions.map((district) => (
                 <option key={district} value={district}>
                   {district}
@@ -69,6 +89,8 @@ export default function DistrictSelector({
               ))}
             </optgroup>
           )}
+
+          {/* AIRPORT STATIONS */}
 
           {airportOptions.length > 0 && (
             <optgroup label="Havalimanları">
@@ -80,6 +102,8 @@ export default function DistrictSelector({
             </optgroup>
           )}
         </select>
+
+        {/* CHEVRON ICON */}
 
         <svg
           className="district-select-chevron"
@@ -97,9 +121,24 @@ export default function DistrictSelector({
         </svg>
       </div>
 
-      <span className="district-selector-caption">
-        Ankara · {districtOptions.length} ilçe
-        {airportOptions.length > 0 && ` · ${airportOptions.length} havalimanı`}
+      {/* DISTRICT INFORMATION */}
+
+      <span
+        id="weather-district-caption"
+        className="district-selector-caption"
+        aria-live="polite"
+      >
+        {loading ? (
+          `${city} ölçüm verileri yükleniyor...`
+        ) : options.length === 0 ? (
+          `${city} · Ölçüm merkezi bilgisi bulunamadı`
+        ) : (
+          <>
+            {city} · {districtOptions.length} ilçe
+            {airportOptions.length > 0 &&
+              ` · ${airportOptions.length} havalimanı`}
+          </>
+        )}
       </span>
     </div>
   );

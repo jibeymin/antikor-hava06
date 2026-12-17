@@ -1,131 +1,63 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import useWeather from "../../hooks/useWeather";
 
-import type { AnkaraWeatherResponse } from "../../types/weather";
-
+import CitySwitcher from "./CitySwitcher";
 import DistrictSelector from "./DistrictSelector";
 import CurrentWeatherCard from "./CurrentWeatherCard";
 import WeatherMetrics from "./WeatherMetrics";
 import HourlyForecastList from "./HourlyForecastList";
-
-import { formatWeatherDate, formatWeatherTime } from "./weatherFormat";
 import WeatherSkeleton from "./WeatherSkeleton";
 
+import { formatWeatherDate, formatWeatherTime } from "./weatherFormat";
+
 export default function WeatherDashboard() {
-  const [data, setData] = useState<AnkaraWeatherResponse | null>(null);
+  const {
+    data,
+    loading,
+    error,
 
-  const [districts, setDistricts] = useState<string[]>([]);
+    selectedCity,
+    selectedCityName,
+    selectedDistrict,
+    requestedDistrict,
+    districts,
 
-  const [requestedDistrict, setRequestedDistrict] = useState("");
+    isSnapshot,
+    hasDistrictMismatch,
 
-  const [loading, setLoading] = useState(true);
-
-  const [error, setError] = useState<string | null>(null);
-
-  const [refreshKey, setRefreshKey] = useState(0);
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    async function fetchWeather() {
-      setLoading(true);
-      setError(null);
-
-      try {
-        const params = new URLSearchParams();
-
-        if (requestedDistrict) {
-          params.set("district", requestedDistrict);
-        }
-
-        const query = params.toString();
-
-        const endpoint = query ? `/api/weather?${query}` : "/api/weather";
-
-        const response = await fetch(endpoint, {
-          signal: controller.signal,
-        });
-
-        if (!response.ok) {
-          throw new Error(`API hatası: ${response.status}`);
-        }
-
-        const result: AnkaraWeatherResponse = await response.json();
-
-        if (
-          !result.current ||
-          !Array.isArray(result.hourly) ||
-          typeof result.district !== "string"
-        ) {
-          throw new Error("Hava durumu verisi geçersiz.");
-        }
-
-        if (controller.signal.aborted) return;
-
-        setData(result);
-
-        setDistricts((previous) =>
-          Array.from(
-            new Set([
-              ...(result.districts?.length ? result.districts : previous),
-              result.district,
-            ]),
-          ),
-        );
-      } catch (err) {
-        if (controller.signal.aborted) return;
-
-        console.error("Hava durumu verisi alınamadı:", err);
-
-        setError(
-          "Hava durumu verileri şu anda alınamıyor. Lütfen tekrar deneyin.",
-        );
-      } finally {
-        if (!controller.signal.aborted) {
-          setLoading(false);
-        }
-      }
-    }
-
-    void fetchWeather();
-
-    return () => {
-      controller.abort();
-    };
-  }, [requestedDistrict, refreshKey]);
-
-  function handleDistrictChange(district: string) {
-    setLoading(true);
-    setError(null);
-    setRequestedDistrict(district);
-  }
-
-  function handleRefresh() {
-    setLoading(true);
-    setError(null);
-    setRefreshKey((previous) => previous + 1);
-  }
-
-  const selectedDistrict = requestedDistrict || data?.district || "";
-
-  const isSnapshot = data?.source === "github-snapshot";
+    changeCity,
+    changeDistrict,
+    refresh,
+  } = useWeather();
 
   return (
-    <div className="weather-dashboard" aria-busy={loading}>
+    <div className="weather-dashboard">
+      {/* =================================================
+          DASHBOARD TOOLBAR
+          ================================================= */}
+
       <div className="weather-dashboard-toolbar">
-        <DistrictSelector
-          districts={districts}
-          selectedDistrict={selectedDistrict}
-          onChange={handleDistrictChange}
-          disabled={loading}
-        />
+        <div className="weather-toolbar-filters">
+          <CitySwitcher selectedCity={selectedCity} onChange={changeCity} />
+
+          <DistrictSelector
+            city={selectedCityName}
+            districts={districts}
+            selectedDistrict={selectedDistrict}
+            onChange={changeDistrict}
+            loading={loading}
+          />
+        </div>
+
+        {/* REFRESH BUTTON */}
 
         <button
           type="button"
           className="weather-refresh-button"
-          onClick={handleRefresh}
+          onClick={refresh}
           disabled={loading}
+          aria-label={`${selectedCityName} hava durumu verilerini yenile`}
         >
           <svg
             width="19"
@@ -149,77 +81,146 @@ export default function WeatherDashboard() {
         </button>
       </div>
 
-      {loading && <WeatherSkeleton />}
+      {/* =================================================
+          WEATHER CONTENT
+          ================================================= */}
 
-      {!loading && error && (
-        <div className="weather-error-state surface-card" role="alert">
-          <div className="weather-error-icon">!</div>
+      <div className="weather-dashboard-content" aria-busy={loading}>
+        {/* LOADING STATE */}
 
-          <h2>Veriler alınamadı</h2>
+        {loading && <WeatherSkeleton />}
 
-          <p>{error}</p>
+        {/* ERROR STATE */}
 
-          <button
-            type="button"
-            className="weather-retry-button"
-            onClick={handleRefresh}
-          >
-            Tekrar Dene
-          </button>
-        </div>
-      )}
+        {!loading && error && (
+          <div className="weather-error-state surface-card" role="alert">
+            <div className="weather-error-icon" aria-hidden="true">
+              !
+            </div>
 
-      {!loading && !error && data && (
-        <>
-          <div className="weather-data-status">
-            <div
-              className={`weather-source-badge ${
-                isSnapshot ? "weather-source-snapshot" : "weather-source-live"
-              }`}
+            <h2>Veriler alınamadı</h2>
+
+            <p>
+              {selectedCityName} için{" "}
+              {error.charAt(0).toLocaleLowerCase("tr-TR") + error.slice(1)}
+            </p>
+
+            <button
+              type="button"
+              className="weather-retry-button"
+              onClick={refresh}
             >
-              <span className="weather-source-dot" />
-
-              {isSnapshot ? "Yedek MGM verisi" : "MGM verisi"}
-            </div>
-
-            <span className="weather-update-time">
-              Son veri alımı: {formatWeatherDate(data.fetchedAt)}
-              {" · "}
-              {formatWeatherTime(data.fetchedAt)}
-            </span>
+              Yeniden Dene
+            </button>
           </div>
+        )}
 
-          {isSnapshot && (
-            <div className="weather-snapshot-notice">
-              MGM canlı verilerine şu anda ulaşılamıyor olabilir. GitHub botu
-              tarafından kaydedilen yedek veriler gösteriliyor.
+        {/* EMPTY STATE */}
+
+        {!loading && !error && !data && (
+          <div className="weather-error-state surface-card">
+            <div className="weather-error-icon" aria-hidden="true">
+              !
             </div>
-          )}
 
-          {requestedDistrict && requestedDistrict !== data.district && (
-            <div className="weather-snapshot-notice">
-              Seçilen ilçe: {requestedDistrict}. Gösterilen veri:{" "}
-              {data.district}.
+            <h2>Hava durumu verisi bulunamadı</h2>
+
+            <p>
+              {selectedCityName} için gösterilebilecek meteorolojik veri
+              bulunamadı.
+            </p>
+
+            <button
+              type="button"
+              className="weather-retry-button"
+              onClick={refresh}
+            >
+              Yeniden Dene
+            </button>
+          </div>
+        )}
+
+        {/* SUCCESS STATE */}
+
+        {!loading && !error && data && (
+          <div
+            className="weather-results"
+            key={`${data.city}-${data.district}`}
+          >
+            {/* DATA STATUS */}
+
+            <div className="weather-data-status">
+              <div
+                className={`weather-source-badge ${
+                  isSnapshot ? "weather-source-snapshot" : "weather-source-live"
+                }`}
+              >
+                <span className="weather-source-dot" aria-hidden="true" />
+
+                {isSnapshot ? "Yedek MGM verisi" : "MGM verisi"}
+              </div>
+
+              <span className="weather-update-time">
+                Son veri alımı: {formatWeatherDate(data.fetchedAt)}
+                {" · "}
+                {formatWeatherTime(data.fetchedAt)}
+              </span>
             </div>
-          )}
 
-          <CurrentWeatherCard
-            city={data.city}
-            district={data.district}
-            current={data.current}
-          />
+            {/* SNAPSHOT NOTICE */}
 
-          <WeatherMetrics current={data.current} />
+            {isSnapshot && (
+              <div className="weather-snapshot-notice" role="status">
+                {data.city} için MGM canlı verilerine şu anda ulaşılamıyor
+                olabilir. GitHub botu tarafından kaydedilen yedek meteorolojik
+                veriler gösteriliyor.
+              </div>
+            )}
 
-          <HourlyForecastList key={data.district} hourly={data.hourly} />
+            {/* DISTRICT FALLBACK NOTICE */}
 
-          <footer className="weather-dashboard-footer">
-            <span>Antikor Hava 06</span>
+            {hasDistrictMismatch && (
+              <div className="weather-snapshot-notice" role="status">
+                Seçilen ölçüm merkezi: <strong>{requestedDistrict}</strong>.
+                Gösterilen veri:{" "}
+                <strong>
+                  {data.city} / {data.district}
+                </strong>
+                .
+              </div>
+            )}
 
-            <span>Meteorolojik veri kaynağı: MGM</span>
-          </footer>
-        </>
-      )}
+            {/* CURRENT WEATHER */}
+
+            <CurrentWeatherCard
+              city={data.city}
+              district={data.district}
+              current={data.current}
+            />
+
+            {/* WEATHER METRICS */}
+
+            <WeatherMetrics current={data.current} />
+
+            {/* HOURLY FORECAST */}
+
+            <HourlyForecastList
+              key={`${data.city}-${data.district}`}
+              hourly={data.hourly}
+            />
+          </div>
+        )}
+      </div>
+
+      {/* =================================================
+          FOOTER
+          ================================================= */}
+
+      <footer className="weather-dashboard-footer">
+        <span>Antikor Hava 06</span>
+
+        <span>Ankara & Adıyaman · Meteorolojik veri kaynağı: MGM</span>
+      </footer>
     </div>
   );
 }
