@@ -5,26 +5,26 @@
   "stationNo": 17130,
   "hourlyStationNo": 17130,
   "source": "github-snapshot",
-  "fetchedAt": "2026-12-27T17:19:58.161Z",
+  "fetchedAt": "2026-12-28T21:26:52.693Z",
   "current": {
-    "observedAt": "2026-12-27T17:14:00.000Z",
-    "temperature": 6.1,
-    "feelsLike": 6.1,
-    "humidity": 94,
-    "windSpeed": 11.879999999999999,
-    "windDirection": 24,
-    "pressure": 1009.8,
+    "observedAt": "2026-12-28T21:24:00.000Z",
+    "temperature": 4.8,
+    "feelsLike": 4.8,
+    "humidity": 99,
+    "windSpeed": 1.8,
+    "windDirection": 262,
+    "pressure": 1012.3,
     "precipitationMm": 0,
-    "hadiseCode": "HSY",
-    "hadiseLabel": "Hafif Sağanak Yağışlı",
-    "iconKey": "rain",
-    "mgmIconUrl": "https://www.mgm.gov.tr/Images_Sys/hadiseler/HSY.svg",
+    "hadiseCode": "CB",
+    "hadiseLabel": "Çok Bulutlu",
+    "iconKey": "overcast",
+    "mgmIconUrl": "https://www.mgm.gov.tr/Images_Sys/hadiseler/CB.svg",
     "isDay": false
   },
   "hourly": [
     {
-      "time": "2026-12-27T18:00:00.000Z",
-      "temperature": 6,
+      "time": "2026-12-29T00:00:00.000Z",
+      "temperature": 3,
       "feelsLike": null,
       "humidity": null,
       "windSpeed": null,
@@ -36,8 +36,8 @@
       "isDay": false
     },
     {
-      "time": "2026-12-27T21:00:00.000Z",
-      "temperature": 5,
+      "time": "2026-12-29T03:00:00.000Z",
+      "temperature": 2,
       "feelsLike": null,
       "humidity": null,
       "windSpeed": null,
@@ -49,8 +49,8 @@
       "isDay": false
     },
     {
-      "time": "2026-12-28T00:00:00.000Z",
-      "temperature": 4,
+      "time": "2026-12-29T06:00:00.000Z",
+      "temperature": 3,
       "feelsLike": null,
       "humidity": null,
       "windSpeed": null,
@@ -59,23 +59,10 @@
       "hadiseLabel": "Yağmurlu",
       "iconKey": "rain",
       "mgmIconUrl": "https://www.mgm.gov.tr/Images_Sys/hadiseler/Y.svg",
-      "isDay": false
+      "isDay": true
     },
     {
-      "time": "2026-12-28T03:00:00.000Z",
-      "temperature": 4,
-      "feelsLike": null,
-      "humidity": null,
-      "windSpeed": null,
-      "windDirection": null,
-      "hadiseCode": "Y",
-      "hadiseLabel": "Yağmurlu",
-      "iconKey": "rain",
-      "mgmIconUrl": "https://www.mgm.gov.tr/Images_Sys/hadiseler/Y.svg",
-      "isDay": false
-    },
-    {
-      "time": "2026-12-28T06:00:00.000Z",
+      "time": "2026-12-29T09:00:00.000Z",
       "temperature": 4,
       "feelsLike": null,
       "humidity": null,
@@ -88,7 +75,7 @@
       "isDay": true
     },
     {
-      "time": "2026-12-28T09:00:00.000Z",
+      "time": "2026-12-29T12:00:00.000Z",
       "temperature": 5,
       "feelsLike": null,
       "humidity": null,
@@ -101,8 +88,8 @@
       "isDay": true
     },
     {
-      "time": "2026-12-28T12:00:00.000Z",
-      "temperature": 6,
+      "time": "2026-12-29T15:00:00.000Z",
+      "temperature": 4,
       "feelsLike": null,
       "humidity": null,
       "windSpeed": null,
@@ -111,11 +98,11 @@
       "hadiseLabel": "Yağmurlu",
       "iconKey": "rain",
       "mgmIconUrl": "https://www.mgm.gov.tr/Images_Sys/hadiseler/Y.svg",
-      "isDay": true
+      "isDay": false
     },
     {
-      "time": "2026-12-28T15:00:00.000Z",
-      "temperature": 6,
+      "time": "2026-12-29T18:00:00.000Z",
+      "temperature": 3,
       "feelsLike": null,
       "humidity": null,
       "windSpeed": null,
@@ -127,21 +114,8 @@
       "isDay": false
     },
     {
-      "time": "2026-12-28T18:00:00.000Z",
-      "temperature": 5,
-      "feelsLike": null,
-      "humidity": null,
-      "windSpeed": null,
-      "windDirection": null,
-      "hadiseCode": "CB",
-      "hadiseLabel": "Çok Bulutlu",
-      "iconKey": "overcast",
-      "mgmIconUrl": "https://www.mgm.gov.tr/Images_Sys/hadiseler/CB.svg",
-      "isDay": false
-    },
-    {
-      "time": "2026-12-28T21:00:00.000Z",
-      "temperature": 5,
+      "time": "2026-12-29T21:00:00.000Z",
+      "temperature": 2,
       "feelsLike": null,
       "humidity": null,
       "windSpeed": null,
