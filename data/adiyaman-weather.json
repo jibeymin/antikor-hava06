@@ -5,25 +5,25 @@
   "stationNo": 17265,
   "hourlyStationNo": 17265,
   "source": "github-snapshot",
-  "fetchedAt": "2026-12-28T21:26:52.982Z",
+  "fetchedAt": "2026-12-29T18:42:04.227Z",
   "current": {
-    "observedAt": "2026-12-28T21:24:00.000Z",
-    "temperature": 6.3,
-    "feelsLike": 6.3,
-    "humidity": 100,
-    "windSpeed": 4.32,
-    "windDirection": 53,
-    "pressure": 1014.4,
+    "observedAt": "2026-12-29T18:39:00.000Z",
+    "temperature": 7.6,
+    "feelsLike": 7.6,
+    "humidity": 99,
+    "windSpeed": 7.2,
+    "windDirection": 130,
+    "pressure": 1015.1,
     "precipitationMm": 1.4,
-    "hadiseCode": "HY",
-    "hadiseLabel": "Hafif Yağmurlu",
+    "hadiseCode": "Y",
+    "hadiseLabel": "Yağmurlu",
     "iconKey": "rain",
-    "mgmIconUrl": "https://www.mgm.gov.tr/Images_Sys/hadiseler/HY.svg",
+    "mgmIconUrl": "https://www.mgm.gov.tr/Images_Sys/hadiseler/Y.svg",
     "isDay": false
   },
   "hourly": [
     {
-      "time": "2026-12-29T00:00:00.000Z",
+      "time": "2026-12-29T21:00:00.000Z",
       "temperature": 7,
       "feelsLike": null,
       "humidity": null,
@@ -36,8 +36,8 @@
       "isDay": false
     },
     {
-      "time": "2026-12-29T03:00:00.000Z",
-      "temperature": 7,
+      "time": "2026-12-30T00:00:00.000Z",
+      "temperature": 6,
       "feelsLike": null,
       "humidity": null,
       "windSpeed": null,
@@ -49,8 +49,21 @@
       "isDay": false
     },
     {
-      "time": "2026-12-29T06:00:00.000Z",
-      "temperature": 8,
+      "time": "2026-12-30T03:00:00.000Z",
+      "temperature": 5,
+      "feelsLike": null,
+      "humidity": null,
+      "windSpeed": null,
+      "windDirection": null,
+      "hadiseCode": "KKY",
+      "hadiseLabel": "Karla Karışık Yağmurlu",
+      "iconKey": "snow",
+      "mgmIconUrl": "https://www.mgm.gov.tr/Images_Sys/hadiseler/KKY.svg",
+      "isDay": false
+    },
+    {
+      "time": "2026-12-30T06:00:00.000Z",
+      "temperature": 7,
       "feelsLike": null,
       "humidity": null,
       "windSpeed": null,
@@ -62,7 +75,7 @@
       "isDay": true
     },
     {
-      "time": "2026-12-29T09:00:00.000Z",
+      "time": "2026-12-30T09:00:00.000Z",
       "temperature": 9,
       "feelsLike": null,
       "humidity": null,
@@ -75,7 +88,20 @@
       "isDay": true
     },
     {
-      "time": "2026-12-29T12:00:00.000Z",
+      "time": "2026-12-30T12:00:00.000Z",
+      "temperature": 11,
+      "feelsLike": null,
+      "humidity": null,
+      "windSpeed": null,
+      "windDirection": null,
+      "hadiseCode": "Y",
+      "hadiseLabel": "Yağmurlu",
+      "iconKey": "rain",
+      "mgmIconUrl": "https://www.mgm.gov.tr/Images_Sys/hadiseler/Y.svg",
+      "isDay": true
+    },
+    {
+      "time": "2026-12-30T15:00:00.000Z",
       "temperature": 10,
       "feelsLike": null,
       "humidity": null,
@@ -85,10 +111,10 @@
       "hadiseLabel": "Yağmurlu",
       "iconKey": "rain",
       "mgmIconUrl": "https://www.mgm.gov.tr/Images_Sys/hadiseler/Y.svg",
-      "isDay": true
+      "isDay": false
     },
     {
-      "time": "2026-12-29T15:00:00.000Z",
+      "time": "2026-12-30T18:00:00.000Z",
       "temperature": 9,
       "feelsLike": null,
       "humidity": null,
@@ -101,21 +127,8 @@
       "isDay": false
     },
     {
-      "time": "2026-12-29T18:00:00.000Z",
+      "time": "2026-12-30T21:00:00.000Z",
       "temperature": 8,
-      "feelsLike": null,
-      "humidity": null,
-      "windSpeed": null,
-      "windDirection": null,
-      "hadiseCode": "Y",
-      "hadiseLabel": "Yağmurlu",
-      "iconKey": "rain",
-      "mgmIconUrl": "https://www.mgm.gov.tr/Images_Sys/hadiseler/Y.svg",
-      "isDay": false
-    },
-    {
-      "time": "2026-12-29T21:00:00.000Z",
-      "temperature": 7,
       "feelsLike": null,
       "humidity": null,
       "windSpeed": null,
